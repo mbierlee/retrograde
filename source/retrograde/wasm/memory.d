@@ -2721,10 +2721,11 @@ void runWasmMemTests() {
     });
 
     memTest("memset sets memory", {
-        string str = "Hello World!";
+        // Writing into a string literal is undefined behaviour, and -O3 folds the comparison against it.
+        char[12] str = "Hello World!";
         auto ret = memset(cast(ubyte*) str.ptr, '-', 5);
         assert(ret is cast(ubyte*) str.ptr);
-        assert(str == "----- World!");
+        assert(str[] == "----- World!");
     });
 
     memTest("memset handles unaligned starts and word-sized bodies", {
